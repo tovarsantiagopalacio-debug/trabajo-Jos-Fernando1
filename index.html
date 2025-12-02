@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA - Repaso de Fundamentos Tecnológicos</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Configuración de color y fuente -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sena-green': '#1f9b5c',
+                        'sena-dark': '#0f3c25',
+                        'sena-light': '#e6f2ec',
+                        'sena-accent': '#26d67b',
+                        'sena-bg': '#eef5f1', // Fondo muy claro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Estilos personalizados y Animaciones -->
+    <style>
+        /* Fondo degradado sutil para el cuerpo */
+        body {
+            background: linear-gradient(180deg, #f7fafc 0%, #eef2f5 100%);
+        }
+
+        .question-card {
+            border-left: 6px solid var(--tw-colors-sena-green); /* Borde más grueso */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animación elástica para el levantamiento */
+            opacity: 0; /* Preparar para animación de entrada */
+        }
+        .question-card:hover {
+            transform: translateY(-8px); /* Levantamiento más notable */
+            box-shadow: 0 20px 30px -10px rgba(31, 155, 92, 0.3), 0 5px 10px -3px rgba(31, 155, 92, 0.1);
+            border-left-color: var(--tw-colors-sena-accent); /* Cambio de color de borde */
+        }
+        
+        /* Estilo para resaltar la opción correcta */
+        .highlight-option {
+            background-color: #d1fae5; /* Green 100 más claro para el resaltado principal */
+            border: 2px solid #065f46; /* Borde más oscuro */
+            font-weight: 700;
+            padding: 0.75rem; 
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        /* Estilo para opciones que no son la respuesta correcta, con hover sutil */
+        .option-item {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.15s;
+        }
+        .option-item:hover:not(.highlight-option) {
+            background-color: #e5e7eb; /* Gray 200 */
+            cursor: pointer;
+        }
+
+        .bloque-title {
+            position: sticky;
+            top: 0;
+            z-index: 20; /* Z-index alto para el título fijo */
+            background-color: #f7fafc; /* Color de fondo claro para el sticky */
+            border-bottom: 2px solid var(--tw-colors-sena-green);
+        }
+        
+        .title-content {
+            background-color: var(--tw-colors-sena-light);
+            border-bottom: 4px solid var(--tw-colors-sena-accent);
+        }
+
+        .answer-box {
+            background-color: #fffbeb; /* Yellow 50 para contraste sutil */
+            border: 1px solid #fde68a; /* Yellow 200 */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        .answer-box .pl-4 {
+            border-color: var(--tw-colors-sena-accent);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-gray-800">
+
+    <!-- Header Fijo y Elevado -->
+    <header class="bloque-title bg-sena-green text-white shadow-2xl">
+        <div class="max-w-6xl mx-auto py-6 px-6 md:px-8 flex flex-col sm:flex-row justify-between items-center bg-sena-green rounded-b-xl">
+            <h1 class="text-4xl font-black tracking-wider">SENA - Actividad 7</h1>
+            <p class="text-2xl mt-2 sm:mt-0 font-light italic opacity-90">Repaso para Evaluación</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 md:p-8 space-y-16">
+        
+        <!-- Bloque 1: Tipos de software y enfoques tecnológicos (1-9) -->
+        <section id="bloque1">
+            <h2 class="title-content text-2xl md:text-3xl font-extrabold text-sena-dark py-4 px-6 rounded-lg mb-10 shadow-lg flex items-center">
+                <i class="fas fa-desktop mr-3 text-sena-green text-2xl"></i>
+                Bloque 1: Tipos de Software y Enfoques Tecnológicos (1-9)
+            </h2>
+
+            <!-- Pregunta 1 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.1s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">1. Pregunta (selección múlt): ¿Cuál es una característica distintiva del software de escritorio?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Se ejecuta en un navegador web</p>
+                    <p class="highlight-option">o b): Requiere GUI y corre localmente en un PC</p>
+                    <p class="option-item">o c): Solo funciona en la nube</p>
+                    <p class="option-item">o d): No necesita instalación</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.2s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">2. Pregunta (selección múlt): ¿Cuál de los siguientes es un sistema operativo de código abierto?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Windows</p>
+                    <p class="option-item">o b): macOS</p>
+                    <p class="highlight-option">o c): Linux</p>
+                    <p class="option-item">o d): iOS</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.3s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">3. Pregunta (verdadero/falso): El software web se accede a través de Internet y se ejecuta en el navegador.</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o Verdadero (V).</p>
+                    <p class="option-item">o Falso (F).</p>
+                </div>
+            </div>
+            
+            <!-- Pregunta 4 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.4s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">4. Pregunta (selección múltiple): ¿Qué conjunto de tecnologías corresponde al desarrollo web?</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o a): HTML, CSS, JavaScript</p>
+                    <p class="option-item">o b): Swift, Objective-C</p>
+                    <p class="option-item">o c): Kotlin, Jetpack Compose</p>
+                    <p class="option-item">o d): C, Assembly</p>
+                </div>
+            </div>
+            
+            <!-- Pregunta 5 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.5s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">5. Pregunta (respuesta corta): Menciona dos diferencias entre desarrollo móvil nativo (iOS/Android) y React Native.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-microchip text-sena-green mr-3 text-lg"></i> Rendimiento/Acceso:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">El desarrollo nativo (Swift/Kotlin) ofrece un rendimiento óptimo y acceso directo a todas las APIs. React Native usa un puente de JS, lo que puede causar una ligera penalización y requiere pasos adicionales para acceder a ciertas APIs.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-code-branch text-sena-green mr-3 text-lg"></i> Base de código:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">El desarrollo nativo requiere dos bases de código separadas (iOS y Android). React Native permite el uso de una única base de código compartida para ambas plataformas.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 6 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.6s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">6. Pregunta (verdadero/falso): El software embebido se implementa comúnmente en microcontroladores y dispositivos IoT.</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o Verdadero (V).</p>
+                    <p class="option-item">o Falso (F).</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 7 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.7s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">7. Pregunta (selección múltiple): ¿Qué proyectos son ejemplos de software de código abierto?</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o a): Linux, Apache, MySQL, Firefox</p>
+                    <p class="option-item">o b): Windows, Oracle DB, Safari</p>
+                    <p class="option-item">o c): IOS, .NET, Edge</p>
+                    <p class="option-item">o d): Android, Photoshop, Slack</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 8 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.8s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">8. Pregunta (respuesta corta): Define brevemente ERP y CRM, indicando su principal diferencia de enfoque.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-warehouse text-sena-green mr-3 text-lg"></i> ERP (Enterprise Resource Planning):</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Sistema que integra y gestiona los procesos de negocio centrales de una empresa (finanzas, inventario, producción y RR.HH.) en una única plataforma.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-user-tie text-sena-green mr-3 text-lg"></i> CRM (Customer Relationship Management):</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Sistema enfocado en gestionar las interacciones de la empresa con sus clientes (ventas, marketing y servicio al cliente).</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-exchange-alt text-sena-green mr-3 text-lg"></i> Diferencia de Enfoque:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">El **ERP** se enfoca en la eficiencia **interna** (*back-office*); el **CRM** se enfoca en las relaciones **externas** (*front-office*).</p>
+                </div>
+            </div>
+            
+            <!-- Pregunta 9 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 0.9s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">9. Pregunta (selección múltiple): ¿Cuál modelo de servicio en la nube ofrece aplicaciones listas para usar?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): IaaS (Infraestructura como Servicio)</p>
+                    <p class="option-item">o b): PaaS (Plataforma como Servicio)</p>
+                    <p class="highlight-option">o c): SaaS (Software como Servicio)</p>
+                    <p class="option-item">o d): On-premises (En las instalaciones, no es un modelo de nube)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 2: Inteligencia artificial y aprendizaje automático (10-12) -->
+        <section id="bloque2">
+            <h2 class="title-content text-2xl md:text-3xl font-extrabold text-sena-dark py-4 px-6 rounded-lg mb-10 shadow-lg flex items-center">
+                <i class="fas fa-brain mr-3 text-sena-green text-2xl"></i>
+                Bloque 2: Inteligencia Artificial y Aprendizaje Automático (10-12)
+            </h2>
+
+            <!-- Pregunta 10 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.0s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">10. Pregunta (verdadero/falso): El aprendizaje automático usa datos para mejorar el desempeño de modelos con el tiempo.</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o Verdadero (V).</p>
+                    <p class="option-item">o Falso (F).</p>
+                </div>
+            </div>
+            
+            <!-- Pregunta 11 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.1s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">11. Pregunta (selección múltiple): ¿Cuál es una aplicación típica de IA/ML?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Reconocimiento de voz</p>
+                    <p class="option-item">o b): Procesamiento de lenguaje natural</p>
+                    <p class="option-item">o c): Análisis predictivo</p>
+                    <p class="highlight-option">o d): Todas las anteriores</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 12 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.2s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">12. Pregunta (respuesta corta): Menciona un riesgo y una consideración ética al implementar IA en una empresa.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-exclamation-triangle text-sena-green mr-3 text-lg"></i> Riesgo:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Sesgo en los datos (Data Bias). Si los datos de entrenamiento reflejan prejuicios, el modelo puede tomar decisiones discriminatorias o injustas (ej. en procesos de contratación).</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-user-shield text-sena-green mr-3 text-lg"></i> Consideración Ética:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Transparencia y Explicabilidad (XAI). La empresa debe ser capaz de explicar cómo y por qué el modelo de IA llegó a una determinada decisión.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Bloque 3: Adquisición de herramientas de hardware y software (13-19) -->
+        <section id="bloque3">
+            <h2 class="title-content text-2xl md:text-3xl font-extrabold text-sena-dark py-4 px-6 rounded-lg mb-10 shadow-lg flex items-center">
+                <i class="fas fa-shopping-cart mr-3 text-sena-green text-2xl"></i>
+                Bloque 3: Adquisición de Herramientas de Hardware y Software (13-19)
+            </h2>
+
+            <!-- Pregunta 13 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.3s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">13. Pregunta (selección múltiple): ¿Qué se debe realizar primero al adquirir una herramienta tecnológica?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Negociar el precio</p>
+                    <p class="highlight-option">o b): Evaluación de necesidades tecnológicas</p>
+                    <p class="option-item">o c): Capacitación de usuarios</p>
+                    <p class="option-item">o d): Migración de datos</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 14 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.4s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">14. Pregunta (respuesta corta): Indica tres criterios clave para analizar requisitos y especificaciones de una herramienta.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-check-circle text-sena-green mr-3 text-lg"></i> Funcionalidad:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">¿La herramienta realiza las tareas específicas que la organización necesita?</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-link text-sena-green mr-3 text-lg"></i> Integración/Compatibilidad:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">¿Se puede integrar con los sistemas de software y hardware existentes?</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-chart-line text-sena-green mr-3 text-lg"></i> Escalabilidad:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">¿Puede la herramienta manejar el crecimiento futuro de la empresa?</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 15 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.5s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">15. Pregunta (selección múltiple): ¿Cuál es un paso del proceso de selección de proveedores?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Ignorar propuestas</p>
+                    <p class="option-item">o b): Publicar sin análisis</p>
+                    <p class="highlight-option">o c): Evaluar propuestas y tomar decisión</p>
+                    <p class="option-item">o d): Omitir comparación</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 16 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.6s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">16. Pregunta (verdadero/falso): La evaluación de soluciones debe considerar funcionalidad, facilidad de uso, escalabilidad, costo y soporte técnico.</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o Verdadero (V).</p>
+                    <p class="option-item">o Falso (F).</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 17 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.7s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">17. Pregunta (selección múltiple): ¿Cuál es el propósito principal de una prueba de concepto o piloto?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Cumplir un requisito formal</p>
+                    <p class="highlight-option">o b): Evaluar idoneidad y compatibilidad</p>
+                    <p class="option-item">o c): Reducir el costo de licencias</p>
+                    <p class="option-item">o d): Capacitar a todo el personal</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 18 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.8s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">18. Pregunta (respuesta corta): Nombra dos prácticas para evaluar riesgos de seguridad y cumplimiento antes de adquirir una herramienta.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-user-lock text-sena-green mr-3 text-lg"></i> Auditorías/Certificaciones:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Solicitar documentación sobre auditorías de seguridad (SOC 2, ISO 27001) y verificar cumplimiento de estándares de cifrado.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-file-contract text-sena-green mr-3 text-lg"></i> Revisión del SLA y Política de Privacidad:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Analizar las cláusulas de responsabilidad del proveedor sobre protección de datos y manejo de incidentes.</p>
+                </div>
+            </div>
+            
+            <!-- Pregunta 19 (Caso Breve) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 1.9s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">19. Pregunta (caso breve): Una pyme va a licenciar un CRM. Menciona tres puntos críticos a negociar en el contrato y por qué son relevantes.</p>
+                <div class="answer-box mt-4 space-y-5">
+                    <div class="border-b pb-3 border-green-200">
+                        <p class="font-extrabold text-sena-dark flex items-center mb-1"><i class="fas fa-database text-sena-green mr-3 text-lg"></i> Propiedad de los Datos.</p>
+                        <p class="pl-5 border-l-4 border-sena-accent text-sm text-gray-700">Relevancia: Crucial para la **portabilidad** y asegurar que la pyme sigue siendo la dueña absoluta de su información.</p>
+                    </div>
+                    <div class="border-b pb-3 border-green-200">
+                        <p class="font-extrabold text-sena-dark flex items-center mb-1"><i class="fas fa-sign-out-alt text-sena-green mr-3 text-lg"></i> Cláusulas de Terminación y Salida (Exit Strategy).</p>
+                        <p class="pl-5 border-l-4 border-sena-accent text-sm text-gray-700">Relevancia: Define el proceso, formato y costos para recuperar los datos al finalizar el contrato, vital para una **transición sin pérdidas**.</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-sena-dark flex items-center mb-1"><i class="fas fa-stopwatch text-sena-green mr-3 text-lg"></i> Penalizaciones del SLA (Tiempos de Respuesta).</p>
+                        <p class="pl-5 border-l-4 border-sena-accent text-sm text-gray-700">Relevancia: Establece métricas de disponibilidad (*uptime*) y activa créditos si el proveedor incumple, protegiendo la **continuidad del negocio**.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 4: Implementación y gestión del cambio (20-21) -->
+        <section id="bloque4">
+            <h2 class="title-content text-2xl md:text-3xl font-extrabold text-sena-dark py-4 px-6 rounded-lg mb-10 shadow-lg flex items-center">
+                <i class="fas fa-sync-alt mr-3 text-sena-green text-2xl"></i>
+                Bloque 4: Implementación y Gestión del Cambio (20-21)
+            </h2>
+
+            <!-- Pregunta 20 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.0s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">20. Pregunta (selección múltiple): ¿Cuál de las siguientes NO es una buena práctica de gestión del cambio?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Capacitación de usuarios</p>
+                    <p class="option-item">o b): Plan de migración de datos</p>
+                    <p class="option-item">o c): Comunicación y soporte</p>
+                    <p class="highlight-option">o d): Implementación sin pilotos ni comunicación</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 21 (Respuesta Corta) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.1s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">21. Pregunta (respuesta corta): Describe dos riesgos comunes en migración de datos y cómo mitigarlos.</p>
+                <div class="answer-box mt-4 space-y-5">
+                    <div class="border-b pb-3 border-green-200">
+                        <p class="font-extrabold text-sena-dark flex items-center mb-1"><i class="fas fa-trash-alt text-sena-green mr-3 text-lg"></i> Riesgo: Pérdida o Corrupción de Datos.</p>
+                        <p class="pl-5 border-l-4 border-sena-accent text-sm text-gray-700">Mitigación: Realizar un **backup** completo de los datos de origen y usar herramientas de **validación** para comparar registros de origen y destino.</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-sena-dark flex items-center mb-1"><i class="fas fa-hourglass-half text-sena-green mr-3 text-lg"></i> Riesgo: Downtime (Tiempo de inactividad) Prolongado.</p>
+                        <p class="pl-5 border-l-4 border-sena-accent text-sm text-gray-700">Mitigación: Planificar la migración **fuera del horario comercial** o usar una estrategia **incremental** para reducir el tiempo de inactividad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloque 5: Aspectos legales en desarrollo de software (22-25) -->
+        <section id="bloque5">
+            <h2 class="title-content text-2xl md:text-3xl font-extrabold text-sena-dark py-4 px-6 rounded-lg mb-10 shadow-lg flex items-center">
+                <i class="fas fa-balance-scale mr-3 text-sena-green text-2xl"></i>
+                Bloque 5: Aspectos Legales en Desarrollo de Software (22-25)
+            </h2>
+            
+            <!-- Pregunta 22 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.2s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">22. Pregunta (verdadero/falso): El incumplimiento de licencias de software de terceros puede generar responsabilidades legales y sanciones.</p>
+                <div class="space-y-3">
+                    <p class="highlight-option">o Verdadero (V).</p>
+                    <p class="option-item">o Falso (F).</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 23 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.3s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">23. Pregunta (selección múltiple): ¿Qué regulación aplica a privacidad de datos en la Unión Europea?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): CCPA (California)</p>
+                    <p class="highlight-option">o b): GDPR (General Data Protection Regulation)</p>
+                    <p class="option-item">o c): HIPAA (Salud en EE. UU.)</p>
+                    <p class="option-item">o d): PCI-DSS (Estándar de Seguridad de Datos para la Industria de Tarjetas de Pago)</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 24 (Caso Breve) -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.4s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">24. Pregunta (caso breve): En un contrato de desarrollo, ¿qué elementos mínimos asegurarías para proteger propiedad intelectual y calidad del entregable? Menciona cuatro.</p>
+                <div class="answer-box mt-4 space-y-4">
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-lightbulb text-sena-green mr-3 text-lg"></i> 1. Cesión de Propiedad Intelectual:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Cláusula que cede a la empresa todos los derechos patrimoniales sobre el código fuente, diseño y documentación.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-clipboard-check text-sena-green mr-3 text-lg"></i> 2. Criterios de Aceptación:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Listado de pruebas o funcionalidades que deben cumplirse para dar por finalizado el entregable.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-wrench text-sena-green mr-3 text-lg"></i> 3. Período de Garantía (Bug Fixes):</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Tiempo posterior a la entrega (ej. 90 días) donde el desarrollador corrige errores sin costo.</p>
+                    
+                    <p class="font-extrabold text-sena-dark flex items-center"><i class="fas fa-code text-sena-green mr-3 text-lg"></i> 4. Entrega y Custodia del Código Fuente:</p>
+                    <p class="pl-5 border-l-4 border-sena-accent text-gray-700">Definir que la entrega incluye el código fuente completo y documentación técnica en un repositorio accesible.</p>
+                </div>
+            </div>
+
+            <!-- Pregunta 25 -->
+            <div class="question-card bg-white p-6 rounded-2xl shadow-xl mb-8 animate-fade-in-up" style="animation-delay: 2.5s;">
+                <p class="font-bold text-xl mb-4 text-sena-dark">25. Pregunta (selección múltiple): ¿Cuál par vincula correctamente industria y normativa específica?</p>
+                <div class="space-y-3">
+                    <p class="option-item">o a): Pagos - HIPAA (Incorrecto, HIPAA es salud)</p>
+                    <p class="option-item">o b): Salud - PCI-DSS (Incorrecto, PCI-DSS es pagos/tarjetas)</p>
+                    <p class="highlight-option">o c): Dispositivos médicos - FDA (Correcto, la FDA regula dispositivos y medicamentos en EE. UU.)</p>
+                    <p class="option-item">o d): Bancaria - ISO 27001 únicamente (Incorrecto, ISO 27001 es de seguridad de la información general; la bancaria se rige por muchas otras regulaciones además de esta).</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-8 text-gray-500 text-base border-t mt-12 bg-gray-100 rounded-t-xl">
+            <p>&copy; 2025 SENA - Repaso de Conceptos Tecnológicos Clave</p>
+        </footer>
+
+    </main>
+    <script>
+        // Script para activar la animación de entrada de las tarjetas al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.question-card');
+            cards.forEach(card => {
+                // Forzar re-cálculo de estilo para que la animación se dispare
+                void card.offsetWidth; 
+                card.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
